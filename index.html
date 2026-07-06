@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silence · 汪苏泷 歌迷小站</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Ma+Shan+Zheng&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f6ead9;
+    --bg-alt: #efe0c8;
+    --paper: #fffaf1;
+    --ink: #4a332c;
+    --ink-soft: #7a5c52;
+    --rose: #d98a97;
+    --rose-deep: #b5636f;
+    --rose-pale: #f3d9dc;
+    --gold: #c99a54;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(rgba(74,51,44,0.04) 1px, transparent 1px);
+    background-size: 3px 3px;
+    color: var(--ink);
+    font-family: 'Noto Serif SC', serif;
+    line-height: 1.8;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .hand {
+    font-family: 'Ma Shan Zheng', serif;
+  }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 6vw;
+    background: rgba(246, 234, 217, 0.92);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(74,51,44,0.15);
+  }
+
+  nav .brand {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  nav .links {
+    display: flex;
+    gap: clamp(10px, 3vw, 28px);
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  nav .links a {
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  nav .links a:hover { color: var(--rose-deep); border-color: var(--rose-deep); }
+
+  section { padding: 90px 6vw; max-width: 1080px; margin: 0 auto; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--rose-deep);
+    margin-bottom: 14px;
+  }
+
+  h2.section-title {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    margin-bottom: 46px;
+    position: relative;
+  }
+  h2.section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -14px;
+    width: 46px;
+    height: 3px;
+    background: var(--rose);
+    border-radius: 2px;
+  }
+
+  /* washi tape decoration */
+  .tape {
+    position: absolute;
+    width: 70px;
+    height: 24px;
+    background: var(--rose-pale);
+    opacity: 0.85;
+    box-shadow: 0 1px 2px rgba(74,51,44,0.15);
+  }
+
+  /* ---------- hero / 简介 ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding-top: 70px;
+  }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+
+  .hero-copy .eyebrow { display: block; }
+  .hero-name {
+    font-size: clamp(40px, 7vw, 68px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .hero-alias {
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+  }
+  .hero-bio { font-size: 16px; color: var(--ink-soft); max-width: 46ch; margin-bottom: 30px; }
+
+  .stamps { display: flex; flex-wrap: wrap; gap: 12px; }
+  .stamp {
+    position: relative;
+    background: var(--paper);
+    border: 1px dashed var(--rose-deep);
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .stamp b { color: var(--ink); display: block; font-size: 14px; }
+
+  .polaroid {
+    position: relative;
+    background: var(--paper);
+    padding: 14px 14px 46px;
+    box-shadow: 0 10px 24px rgba(74,51,44,0.18);
+    transform: rotate(-3deg);
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .polaroid .frame {
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: 2px;
+    background:
+      radial-gradient(circle at 30% 25%, #f0c9a0 0%, transparent 55%),
+      radial-gradient(circle at 70% 70%, var(--rose) 0%, transparent 60%),
+      linear-gradient(160deg, #efd9c2, #dba3a8);
+  }
+  .polaroid figcaption {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- 作品列表 ---------- */
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+  .record-card {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 6px 16px rgba(74,51,44,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    transition: transform 0.25s ease;
+  }
+  .record-card:hover { transform: translateY(-6px); }
+  .vinyl {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at center, var(--paper) 0 10px, transparent 11px),
+      repeating-radial-gradient(circle, #3a2622 0, #3a2622 2px, #4d332c 3px, #4d332c 5px);
+    position: relative;
+  }
+  .vinyl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--rose);
+  }
+  .record-card .year { font-size: 13px; color: var(--rose-deep); letter-spacing: 2px; }
+  .record-card .title { font-size: 17px; font-weight: 700; }
+
+  /* ---------- 时间线 ---------- */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--rose-pale);
+  }
+  .t-item { position: relative; padding-bottom: 40px; padding-left: 26px; }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--rose-deep);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--rose-deep);
+  }
+  .t-year { font-size: 15px; color: var(--rose-deep); font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .t-desc { font-size: 15px; color: var(--ink-soft); max-width: 60ch; }
+
+  /* ---------- 留言墙 ---------- */
+  .guestbook-form {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 26px;
+    box-shadow: 0 6px 16px rgba(74,51,44,0.08);
+    margin-bottom: 36px;
+    display: grid;
+    gap: 14px;
+  }
+  .guestbook-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .guestbook-form .row { grid-template-columns: 1fr; } }
+  .guestbook-form input,
+  .guestbook-form textarea {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 1px solid rgba(74,51,44,0.2);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .guestbook-form textarea { resize: vertical; min-height: 80px; }
+  .guestbook-form button {
+    justify-self: start;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 10px 26px;
+    border-radius: 20px;
+    border: 1px solid var(--rose-deep);
+    background: var(--rose);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .guestbook-form button:hover { background: var(--rose-deep); }
+
+  .notes-wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .note {
+    position: relative;
+    background: #fff6de;
+    padding: 18px;
+    border-radius: 2px;
+    box-shadow: 0 4px 10px rgba(74,51,44,0.12);
+    font-size: 14px;
+    transform: rotate(var(--r, -1deg));
+  }
+  .note:nth-child(3n) { background: var(--rose-pale); --r: 1.5deg; }
+  .note:nth-child(3n+1) { --r: -1.5deg; }
+  .note .n-name { font-weight: 700; margin-bottom: 6px; color: var(--rose-deep); }
+  .note .n-msg { color: var(--ink-soft); }
+  .note .n-time { font-size: 11px; color: var(--ink-soft); opacity: 0.7; margin-top: 10px; }
+  .empty-hint { color: var(--ink-soft); font-size: 14px; }
+
+  /* ---------- 图库 ---------- */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 26px;
+  }
+  .g-item {
+    background: var(--paper);
+    padding: 10px 10px 34px;
+    box-shadow: 0 8px 18px rgba(74,51,44,0.15);
+    transform: rotate(var(--gr, 0deg));
+  }
+  .g-item:nth-child(2n) { --gr: 2deg; }
+  .g-item:nth-child(3n) { --gr: -2deg; }
+  .g-photo {
+    width: 100%;
+    aspect-ratio: 1/1;
+    background: linear-gradient(150deg, var(--rose-pale), #f0c9a0);
+  }
+  .g-caption {
+    text-align: center;
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 15px;
+    color: var(--ink-soft);
+    padding-top: 10px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 6vw 60px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand wordmark">Silence · 汪苏泷</div>
+  <div class="links">
+    <a href="#intro">简介</a>
+    <a href="#works">作品</a>
+    <a href="#timeline">时间线</a>
+    <a href="#guestbook">留言墙</a>
+    <a href="#gallery">图库</a>
+  </div>
+</nav>
+
+<section id="intro" class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">FAN PAGE · 手作歌迷小站</span>
+    <h1 class="hero-name">汪苏泷</h1>
+    <p class="hero-alias wordmark">Silence Wang</p>
+    <p class="hero-bio">
+      1989 年 9 月 17 日出生在辽宁沈阳，从沈阳音乐学院作曲系毕业。
+      大学时期就把自己写的歌发到网上，被更多人听见，也因此走上了职业唱作人的路。
+      从第一张专辑到现在，他几乎全部作品都是自己包办词曲编唱，
+      这些年也慢慢写出了属于他自己的一整套音乐世界观。
+      这里是一个由歌迷自发做的小站，记录我们喜欢的那些歌、那些瞬间。
+    </p>
+    <div class="stamps">
+      <div class="stamp"><b>生日</b>9 月 17 日</div>
+      <div class="stamp"><b>出生地</b>辽宁 沈阳</div>
+      <div class="stamp"><b>出道</b>2010 年</div>
+      <div class="stamp"><b>身份</b>唱作人 / 制作人</div>
+    </div>
+  </div>
+  <figure class="polaroid">
+    <div class="frame"></div>
+    <figcaption>换成你最喜欢的一张照片吧</figcaption>
+  </figure>
+</section>
+
+<section id="works">
+  <span class="eyebrow">DISCOGRAPHY</span>
+  <h2 class="section-title">作品列表</h2>
+  <div class="works-grid" id="works-grid"></div>
+</section>
+
+<section id="timeline">
+  <span class="eyebrow">TIMELINE</span>
+  <h2 class="section-title">时间线</h2>
+  <div class="timeline" id="timeline-list"></div>
+</section>
+
+<section id="guestbook">
+  <span class="eyebrow">GUESTBOOK</span>
+  <h2 class="section-title">留言墙</h2>
+
+  <form class="guestbook-form" id="gb-form">
+    <div class="row">
+      <input type="text" id="gb-name" placeholder="你的昵称" maxlength="20" required>
+      <input type="text" id="gb-tag" placeholder="从哪首歌开始喜欢他？（选填）" maxlength="30">
+    </div>
+    <textarea id="gb-msg" placeholder="写点什么留在这里吧..." maxlength="200" required></textarea>
+    <button type="submit">贴上留言</button>
+  </form>
+
+  <div class="notes-wall" id="notes-wall"></div>
+</section>
+
+<section id="gallery">
+  <span class="eyebrow">GALLERY</span>
+  <h2 class="section-title">图库</h2>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<footer>
+  这是一个非官方的歌迷自制页面 · 图片与歌词版权归原作者及公司所有
+</footer>
+
+<script>
+  // ---------- 作品列表数据（可自行增删）----------
+  const works = [
+    { year: "2010", title: "慢慢懂" },
+    { year: "2012", title: "万有引力" },
+    { year: "2014", title: "传世乐章" },
+    { year: "2015", title: "登陆计划" },
+    { year: "2017", title: "莱芙" },
+    { year: "2018", title: "克制凶猛" },
+    { year: "2020", title: "大娱乐家" },
+    { year: "2023", title: "21世纪罗曼史" },
+    { year: "2026", title: "明日世界 ACT I" },
+  ];
+  const worksGrid = document.getElementById('works-grid');
+  works.forEach(w => {
+    const el = document.createElement('div');
+    el.className = 'record-card';
+    el.innerHTML = `
+      <div class="vinyl"></div>
+      <div class="year">${w.year}</div>
+      <div class="title">${w.title}</div>
+    `;
+    worksGrid.appendChild(el);
+  });
+
+  // ---------- 时间线数据（可自行增删）----------
+  const timeline = [
+    { year: "1989", desc: "出生于辽宁沈阳，从小在音乐氛围里长大。" },
+    { year: "2010", desc: "发行首张个人专辑，正式出道，开始了自己写自己唱的创作之路。" },
+    { year: "2012", desc: "专辑《万有引力》让更多人认识了他，也让他拿到了不少最佳新人奖项。" },
+    { year: "2014", desc: "和好友一起成立了自己的音乐公司，发行专辑《传世乐章》。" },
+    { year: "2015", desc: "为热门剧集创作主题曲，同年发行专辑《登陆计划》。" },
+    { year: "2016", desc: "在北京举办了个人首场演唱会。" },
+    { year: "2017", desc: "发行带着浓浓复古味道的专辑《莱芙》。" },
+    { year: "2019", desc: "参加唱作人竞演节目，入选福布斯 30 岁以下精英榜。" },
+    { year: "2023", desc: "开启大型巡回演唱会，全年跑了不少城市。" },
+    { year: "2026", desc: "发行第 12 张创作专辑，延续他一直在搭建的音乐世界观。" },
+  ];
+  const timelineList = document.getElementById('timeline-list');
+  timeline.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 't-item';
+    el.innerHTML = `<div class="t-year">${t.year}</div><div class="t-desc">${t.desc}</div>`;
+    timelineList.appendChild(el);
+  });
+
+  // ---------- 图库占位（把 g-photo 的 background 换成你自己的图片链接）----------
+  const galleryCaptions = ["演唱会", "路透", "打歌舞台", "手写歌词", "生日应援", "MV 截图"];
+  const galleryGrid = document.getElementById('gallery-grid');
+  galleryCaptions.forEach(cap => {
+    const el = document.createElement('div');
+    el.className = 'g-item';
+    el.innerHTML = `<div class="g-photo"></div><div class="g-caption">${cap}</div>`;
+    galleryGrid.appendChild(el);
+  });
+
+  // ---------- 留言墙（保存在浏览器 localStorage，仅你自己可见，详见部署说明）----------
+  const STORAGE_KEY = 'wsl_fanpage_guestbook';
+  const notesWall = document.getElementById('notes-wall');
+  const form = document.getElementById('gb-form');
+
+  function loadNotes() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function renderNotes() {
+    const notes = loadNotes();
+    notesWall.innerHTML = '';
+    if (notes.length === 0) {
+      notesWall.innerHTML = '<p class="empty-hint">还没有留言，第一条留给你了。</p>';
+      return;
+    }
+    notes.slice().reverse().forEach(n => {
+      const el = document.createElement('div');
+      el.className = 'note';
+      const tagLine = n.tag ? `<div class="n-time">从《${escapeHtml(n.tag)}》开始喜欢他</div>` : '';
+      el.innerHTML = `
+        <div class="n-name">${escapeHtml(n.name)}</div>
+        <div class="n-msg">${escapeHtml(n.msg)}</div>
+        ${tagLine}
+        <div class="n-time">${n.time}</div>
+      `;
+      notesWall.appendChild(el);
+    });
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('gb-name').value.trim();
+    const tag = document.getElementById('gb-tag').value.trim();
+    const msg = document.getElementById('gb-msg').value.trim();
+    if (!name || !msg) return;
+
+    const notes = loadNotes();
+    notes.push({
+      name, tag, msg,
+      time: new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' })
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    form.reset();
+    renderNotes();
+  });
+
+  renderNotes();
+</script>
+
+</body>
+</html>
